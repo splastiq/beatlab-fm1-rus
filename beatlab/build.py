@@ -18,15 +18,19 @@ FONTS = [('Fredoka', 'fredoka', 500, 'normal'), ('Fredoka', 'fredoka', 600, 'nor
 def font_css(lang="en"):
     out = []
     for fam, stem, w, st in FONTS:
+        if lang == 'ru' and fam in ('Fredoka', 'Poppins'):
+            continue
         for sub, rng in (('latin', LATIN), ('latin-ext', LATIN_EXT)):
             out.append(f"@font-face{{font-family:'{fam}';font-weight:{w};font-style:{st};"
                        f"src:url(../theme/fonts/{stem}-{sub}-{w}-{st}.woff2) format('woff2');unicode-range:{rng}}}")
     if lang == 'ru':
-        # Add Cyrillic glyphs to the existing families, including SVG labels.
+        # Use one face for Latin and Cyrillic in prose/headings, including SVG labels.
+        # Keep the original monospaced Latin device labels.
         for fam, _, weight, style in FONTS:
             file = 'noto-sans-cyrillic-italic.woff2' if style == 'italic' else 'noto-sans-cyrillic.woff2'
+            coverage = 'unicode-range:U+0400-052F;' if fam == 'Space Mono' else ''
             out.append(f"@font-face{{font-family:'{fam}';font-weight:{weight};font-style:{style};"
-                       f"src:url(../theme/fonts/{file}) format('woff2');unicode-range:U+0400-052F}}")
+                       f"src:url(../theme/fonts/{file}) format('woff2');{coverage}}}")
     return ''.join(out)
 
 
