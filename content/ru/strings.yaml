@@ -1,0 +1,29 @@
+book_title: BEAT LAB
+part_word: ЧАСТЬ
+parts:
+  1: ЧАСТЬ 1 · ЗНАКОМСТВО С FM-1
+  2: ЧАСТЬ 2 · БИТЫ
+  3: ЧАСТЬ 3 · ЗВУК И ЭФФЕКТЫ
+  4: ЧАСТЬ 4 · МЕЛОДИЯ
+  5: ЧАСТЬ 5 · КОМПОЗИЦИИ
+  6: ПОМОЩЬ!
+learn_title: В ЭТОЙ ЧАСТИ ТЫ…
+actions:
+  tap: НАЖМИ
+  press: НАЖМИ
+  hold: УДЕРЖИВАЙ
+  turn: ПОВЕРНИ
+  look: ПОСМОТРИ
+box:
+  tip: СОВЕТ ПРОФИ
+  oops: ОЙ!
+mission: ЗАДАНИЕ
+level_up: НОВЫЙ УРОВЕНЬ
+recipe_kicker: РЕЦЕПТ БИТА
+grid_label: ЗВУК · ВЫБОР
+soft: тихо
+tempo: ТЕМП
+kit: НАБОР
+howto: '**Настройка:** [knob:ALGORITHM] → дорожка 4 · [knob:PRESETS] → [scr:{kit}] · на экране [scr:TRACKS]
+  поверни [knob:SELECT] до **{bpm}** · нажми [btn:SEQ], чтобы открыть сетку · затем для каждой строки:
+  чёрная клавиша, потом белые · [btn:PLAY]!'
