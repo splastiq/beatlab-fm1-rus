@@ -32,7 +32,7 @@ def shape(x, path='', parent='', out=None):
         for k in keys:
             v = x[k]
             p = f'{path}.{k}'
-            if k in FACTS:
+            if k in FACTS and not (k == 'screen' and isinstance(v, dict)):
                 out.append((p, repr(v)))
             elif k == 'rows':
                 if page_kind in ('recipe', 'minirec'):

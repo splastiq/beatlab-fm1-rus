@@ -1,60 +1,91 @@
-# SLOOP FM-1 BEAT LAB
+# SLOOP FM-1 BEAT LAB — на русском
 
-**A hands-on manual for kids (and anyone new to music-making) for the M-VAVE FM-1 running the [SLOOP](https://github.com/isod89/sloop-fm1) firmware.**
+**Практическое руководство для детей и всех, кто только начинает создавать музыку на M-VAVE FM-1 с прошивкой [SLOOP](https://github.com/isod89/sloop-fm1).**
+
+[English README](README.en.md)
 
 <p align="center">
-  <img src="assets/cover.png" alt="BEAT LAB manual cover" width="540">
+  <img src="assets/cover.png" alt="Обложка оригинального руководства BEAT LAB" width="540">
 </p>
 
-48 illustrated A4 pages that take you from switching the FM-1 on to finishing a whole track: beats, the step grid, effects, basslines, chords, wobble bass and songs. Every page has a drawing of the FM-1 with numbered, colour-coded dots, like a LEGO instruction book. It includes beat recipes to punch in (techno, dubstep, drum & bass, an amen-style break, house, trap and breakbeat), a mission at the end of each section, a fix-it page and a cheat sheet.
+48 иллюстрированных страниц A4: от первого включения FM-1 до готовой композиции. Биты, сетка шагов, эффекты, басовые партии, аккорды, воббл-бас и работа с секциями. На каждой странице — рисунок FM-1 с цветными пронумерованными точками, как в инструкции LEGO. Внутри есть рецепты техно, дабстепа, драм-н-бейса, амен-брейка, хауса, трэпа и брейкбита, задания в конце разделов, помощь при неполадках и шпаргалка.
 
-**[Download the latest PDF →](../../releases/latest)**. Print it at 100% scale ("actual size") on A4.
+Русский перевод находится в [`content/ru/`](content/ru/). Названия кнопок, экранных параметров, пресетов и наборов ударных оставлены на английском, чтобы совпадать с устройством. Английский оригинал сохранён в [`content/en/`](content/en/).
 
-Written for **SLOOP 2.8.5**. See [`SLOOP_VERSION`](SLOOP_VERSION).
+## Скачать руководство
 
-> ⚠️ The steps follow SLOOP's guide, but not every page has been checked on a real FM-1 yet. If a step doesn't work on yours, please [open an issue](../../issues/new?template=wrong-step.md) with the page number and your SLOOP version.
+**[⬇ Скачать руководство на русском — PDF, 48 страниц](pdf/beatlab-ru.pdf?raw=true)**
 
-## How it's made
+| Материал | Ссылка |
+| --- | --- |
+| Русский PDF — скачать | [beatlab-ru.pdf](pdf/beatlab-ru.pdf?raw=true) |
+| Русский PDF — просмотр на GitHub | [Открыть документ](pdf/beatlab-ru.pdf) |
+| Исходники русского перевода | [content/ru](content/ru/) |
+| Английский оригинал | [README и инструкция по сборке](README.en.md) |
 
-The book is generated from plain text, so anyone can fix a step, add a recipe or translate it.
+PDF уже включён в репозиторий: для чтения не нужно устанавливать Python или собирать проект. Это исправленная версия со встроенными шрифтами для кириллицы и единым оформлением заголовков. Печатайте на A4 в масштабе 100% — «Фактический размер».
 
-```
-content/en/          the words and steps, one YAML file per part (this is what you edit)
-  strings.yaml       labels used on many pages (part names, TAP/HOLD, MISSION…)
+После редактирования руководства пересоберите `python -m beatlab ru` и обновите `pdf/beatlab-ru.pdf` из `dist/beatlab-ru.pdf`.
+
+
+Руководство написано для **SLOOP 2.8.5**. См. [`SLOOP_VERSION`](SLOOP_VERSION).
+
+> Инструкции следуют руководству SLOOP, но ещё не все страницы проверены на настоящем FM-1. Если какой-то шаг не работает, [создайте issue](../../issues/new?template=wrong-step.md), указав страницу и версию SLOOP. Перевод не заменяет проверку на устройстве.
+
+## Как устроен проект
+
+Книга собирается из текстовых файлов: можно исправить шаг, добавить рецепт или сделать перевод.
+
+```text
+content/ru/          русский перевод: один YAML-файл на часть
+  strings.yaml       общие подписи, названия частей и действий
   00-front.yaml … 06-help.yaml
-beatlab/             the builder (Python): YAML → HTML → PDF
-  panel.py           the FM-1 drawing and its numbered dots
-  data.py            device facts (drum names, effect names, colours)
-theme/               style.css and fonts (OFL)
+content/en/          английский оригинал
+beatlab/             сборщик на Python: YAML → HTML → PDF
+  panel.py           рисунок FM-1 и пронумерованные точки
+  data.py            названия ударных и эффектов, цвета
+  build.py           сборка и подключение шрифтов
+theme/               style.css и шрифты с лицензией OFL
 tools/
-  fetch_assets.py    downloads SLOOP's screen images (pinned in SLOOP_VERSION)
-  check_translation.py  checks a translation matches the English structure
+  fetch_assets.py        загрузка экранов версии из SLOOP_VERSION
+  check_translation.py   проверка структуры перевода
 ```
 
-## Build it yourself
+## Собрать самостоятельно
 
-Needs Python 3.10+.
+Нужен Python 3.10 или новее.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate               # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m playwright install chromium   # the browser used to make the PDF
-python tools/fetch_assets.py            # SLOOP screen images -> assets/sloop/
-python -m beatlab                       # -> dist/beatlab-en.html and dist/beatlab-en.pdf
+python -m playwright install chromium
+python tools/fetch_assets.py
+python tools/check_translation.py ru
+python -m beatlab ru                    # dist/beatlab-ru.html и dist/beatlab-ru.pdf
 ```
 
-If you already have Chrome or Chromium installed, you can skip the `playwright install` step and point `BEATLAB_CHROME` at its binary (for example, on macOS: `BEATLAB_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python -m beatlab`).
+Команда `python -m beatlab` без кода языка собирает все доступные языки.
 
-`python -m beatlab en --html-only` skips the PDF and is much faster: open `dist/beatlab-en.html` in Chrome to preview (the layout is A4 pages). Each page's content is scaled to fill the page when the PDF is made, so the HTML preview looks a little smaller than the PDF.
+Если Chrome или Chromium уже установлен, можно пропустить установку браузера Playwright и указать исполняемый файл в `BEATLAB_CHROME`. Например, в macOS:
 
-## Contributing
+```sh
+BEATLAB_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python -m beatlab ru
+```
 
-Fixes, new recipes and translations are very welcome. See **[CONTRIBUTING.md](CONTRIBUTING.md)**: it explains the text format (`[btn:SEQ]`, `[w:5]`…), the page blocks, how to point at controls on the FM-1 drawing, how to add a language, and what to check when SLOOP releases a new version.
+Для быстрого просмотра без PDF выполните `python -m beatlab ru --html-only` и откройте `dist/beatlab-ru.html` в Chrome. Разметка рассчитана на A4. При создании PDF содержимое масштабируется под страницу, поэтому HTML может выглядеть немного мельче.
 
-## Credits and licences
+Для кириллицы в репозиторий включены компактные подмножества Noto Sans — обычное и курсивное начертания, с переменной толщиной. Они подключаются только для русской версии, в том числе в подписях SVG-схем. В заголовках и основном тексте Noto Sans используется для кириллицы, латиницы и цифр, чтобы в одной строке не смешивались разные гарнитуры. Английские обозначения органов управления сохраняют моноширинный Space Mono.
 
-- Text and illustrations: [CC BY-SA 4.0](LICENSE-content.md). Builder code: [MIT](LICENSE).
-- SLOOP is free, open-source firmware by **isod89**, based on **Felucca** by Leo Kuroshita / Hügelton Instruments. The screen images in the book come from the SLOOP repository and are not stored here; `tools/fetch_assets.py` downloads them at build time.
-- Fonts: Fredoka, Poppins and Space Mono, all under the SIL Open Font License (see `theme/fonts/`).
-- M-VAVE and FM-1 are trademarks of their owners. This project isn't affiliated with M-VAVE or SLOOP.
+## Участие в проекте
+
+Исправления, новые рецепты и переводы приветствуются. В **[CONTRIBUTING.md](CONTRIBUTING.md)** описаны формат текста (`[btn:SEQ]`, `[w:5]` и другие обозначения), блоки страниц, отметки на рисунке FM-1, добавление языка и проверки при выходе новой версии SLOOP.
+
+После изменений запускайте `python tools/check_translation.py ru`. Проверка сравнивает структуру страниц, ритмические рисунки и параметры устройства с английским оригиналом. Переводимые подписи к изображениям могут различаться; имена файлов экранов должны совпадать.
+
+## Авторы и лицензии
+
+- Текст и иллюстрации: [CC BY-SA 4.0](LICENSE-content.md). Код сборщика: [MIT](LICENSE). Русский перевод распространяется на тех же условиях CC BY-SA 4.0.
+- SLOOP — бесплатная прошивка с открытым исходным кодом от **isod89**, основанная на **Felucca** от Leo Kuroshita / Hügelton Instruments. Изображения экранов берутся из репозитория SLOOP во время сборки инструментом `tools/fetch_assets.py` и здесь не хранятся.
+- Шрифты: Fredoka, Poppins, Space Mono и Noto Sans, все под SIL Open Font License. Лицензии находятся в `theme/fonts/`. Источник и способ подготовки кириллических подмножеств описаны в [theme/fonts/README-noto-sans.md](theme/fonts/README-noto-sans.md).
+- M-VAVE и FM-1 — товарные знаки их владельцев. Проект не связан официально с M-VAVE или SLOOP.
