@@ -8,7 +8,9 @@
 
 48 illustrated A4 pages that take you from switching the FM-1 on to finishing a whole track: beats, the step grid, effects, basslines, chords, wobble bass and songs. Every page has a drawing of the FM-1 with numbered, colour-coded dots, like a LEGO instruction book. It includes beat recipes to punch in (techno, dubstep, drum & bass, an amen-style break, house, trap and breakbeat), a mission at the end of each section, a fix-it page and a cheat sheet.
 
-**[Download the latest PDF →](../../releases/latest)**. Print it at 100% scale ("actual size") on A4.
+**[Download the Russian PDF — 48 pages](pdf/beatlab-ru.pdf?raw=true)** · [Preview on GitHub](pdf/beatlab-ru.pdf) · [Русский README](README.md).
+
+The Russian PDF is included in the repository with embedded Cyrillic fonts. For the English edition, follow the build instructions below. Print at 100% scale ("actual size") on A4.
 
 Written for **SLOOP 2.8.5**. See [`SLOOP_VERSION`](SLOOP_VERSION).
 
